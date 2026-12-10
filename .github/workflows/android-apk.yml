@@ -1,0 +1,42 @@
+name: Build Karrah APK
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "KarrahAndroid.zip"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Extract Android project
+        run: unzip -q KarrahAndroid.zip -d .
+
+      - name: Build debug APK
+        working-directory: KarrahAndroid
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Karrah-debug-APK
+          path: KarrahAndroid/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
