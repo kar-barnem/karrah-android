@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f70"><meta name="description" content="کارراه؛ دستیار هوشمند برنامه‌ریزی و پیگیری کارها">
+<link rel="manifest" href="manifest.webmanifest">
+<title>کارراه | دستیار هوشمند</title>
+<style>
+:root{--green:#087f70;--green2:#11a58e;--ink:#172b2a;--muted:#71817e;--bg:#f5f8ff;--card:#fff;--line:#e5eaf4;--red:#c94c4c;--amber:#a86a12;--blue:#3978ee;--yellow:#ffc83d;--orange:#ff8b38;--purple:#8a63dc}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f1f8ff 0%,#fff9ef 54%,#f4fff9 100%);color:var(--ink);font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:14px}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:0 14px 90px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 4px 14px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#19b99c,#3978ee);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 7px 18px #087f7030}
+h1{font-size:21px;margin:0}header small{color:var(--muted);display:block;margin-top:4px}.iconbtn{background:white;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--green)}
+.hero{background:linear-gradient(115deg,#087f70 0%,#168bd2 52%,#6b63d9 100%);color:#fff;border-radius:22px;padding:20px;margin-bottom:15px;box-shadow:0 12px 25px #087f7024}
+.hero .eyebrow{opacity:.8;font-size:12px}.hero h2{font-size:22px;margin:8px 0}.hero p{margin:0;opacity:.85;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 6px 18px #294c7410}.stat:nth-child(2){background:#fff9e8}.stat:nth-child(3){background:#fff2e9}.stat b{display:block;font-size:23px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:13px 0;box-shadow:0 8px 22px #27466b0b}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.panelhead h3{margin:0;font-size:15px}.muted{color:var(--muted);font-size:12px}
+textarea,input,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfdfc;color:var(--ink);outline:none}textarea:focus,input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #11a58e18}
+textarea{min-height:75px;resize:vertical;line-height:1.8}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.btn{border-radius:12px;padding:12px 15px;font-weight:bold}.primary{background:linear-gradient(110deg,#0b987f,#168bd2);color:white;box-shadow:0 6px 15px #087f7025}.soft{background:#e8f5f2;color:var(--green)}.danger{background:#fff0f0;color:var(--red)}.full{width:100%;margin-top:9px}
+.row{display:flex;align-items:center;gap:8px}.task{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border-bottom:0}.check{width:22px;height:22px;accent-color:var(--green);flex:none;margin-top:2px}.taskmain{flex:1;min-width:0}.tasktitle{font-weight:bold;line-height:1.7;overflow-wrap:anywhere}.task.done .tasktitle{text-decoration:line-through;color:#91a09c}.meta{font-size:11px;color:var(--muted);margin-top:5px;display:flex;gap:9px;flex-wrap:wrap}.tag{border-radius:20px;padding:3px 8px;background:#edf5f3;color:#39776e;font-size:10px}.late{background:#fff1e7;color:#a65d1c}.taskactions{display:flex;gap:5px}.mini{padding:7px;border-radius:9px;background:#f1f5f4;color:#5a716c}
+.filters{display:flex;gap:7px;overflow:auto;padding-bottom:5px}.filter{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);padding:8px 12px;border-radius:20px;font-size:12px}.filter.active{background:#e4f4f0;border-color:#c5e8df;color:var(--green);font-weight:bold}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);line-height:2}.empty b{display:block;color:var(--ink);font-size:15px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5}.bottominner{max-width:730px;width:100%;display:flex;justify-content:space-around}.nav{background:transparent;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}.nav strong{font-size:20px;font-weight:400}.nav.active{color:var(--green);font-weight:bold}
+.modal{position:fixed;inset:0;background:#10232188;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.show{display:flex}.sheet{background:white;border-radius:22px 22px 14px 14px;padding:18px;width:min(100%,560px);max-height:88vh;overflow:auto}.sheet h3{margin:0 0 14px}.sheet label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#173d37;color:white;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%;text-align:center}.toast.show{opacity:1}
+.themegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.themechoice{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:12px}.themechoice i{width:24px;height:24px;border-radius:8px;display:inline-block}.themechoice.selected{border:2px solid var(--green);background:#effaf7}.stickers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stickers button{background:#f7faff;border:1px solid var(--line);border-radius:15px;padding:10px 4px;color:var(--ink);font-size:11px}.stickers button span{display:block;font-size:29px;margin-bottom:5px}.stickers button.selected{border:2px solid var(--green);background:#eaf8f4}.hidden{display:none!important}.section{display:none}.section.active{display:block}
+@media(min-width:600px){.app{padding-top:12px}.hero{padding:25px}.stats{gap:12px}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">✓</div><div><h1>کارراه</h1><small>دستیار هوشمند زندگی و کار</small></div></div><button class="iconbtn" id="settingsBtn" aria-label="تنظیمات">⚙</button></header>
+<main id="home" class="section active">
+<div class="hero"><div class="eyebrow">امروز را هوشمندانه مدیریت کن</div><h2 id="greeting">سلام! آماده‌ای؟</h2><p>کارها و قول‌هایت را ثبت کن؛ کارراه کمک می‌کند چیزی از قلم نیفتد.</p></div>
+<div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل کارها</span></div><div class="stat"><b id="doneCount">۰</b><span>انجام‌شده</span></div><div class="stat"><b id="pendingCount">۰</b><span>باقی‌مانده</span></div></div>
+<div class="panel"><div class="panelhead"><h3>＋ ثبت سریع کار یا تعهد</h3><span class="muted">متن یا صدا</span></div>
+<textarea id="quickText" placeholder="مثلاً: فردا ساعت ۹ برای تمدید بیمه اقدام کنم..."></textarea>
+<div class="formgrid"><input id="quickDate" type="date" aria-label="تاریخ انجام"><input id="quickTime" type="time" aria-label="ساعت انجام"></div>
+<div class="row" style="margin-top:9px"><button class="btn soft" id="voiceBtn">🎙 گفتن کار</button><button class="btn primary" style="flex:1" id="addBtn">ثبت در کارراه</button></div>
+<div class="muted" style="margin-top:8px">تاریخ و ساعت را می‌توانی اصلاح کنی. تشخیص خودکار زمان در این نسخه آزمایشی محدود است.</div>
+</div>
+<div class="panel"><div class="panelhead"><h3>کارهای پیش‌رو</h3><button class="btn soft" id="allTasksBtn">همه کارها</button></div><div id="todayList"></div></div>
+</main>
+<section id="tasks" class="section">
+<div class="panel"><div class="panelhead"><h3>فهرست کارها</h3><span class="muted" id="taskSummary"></span></div><input id="searchBox" placeholder="جست‌وجو در کارها..." style="margin-bottom:11px"><div class="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="pending">در انتظار</button><button class="filter" data-filter="done">انجام‌شده</button><button class="filter" data-filter="late">عقب‌افتاده</button></div><div id="taskList"></div></div>
+</section>
+<section id="groups" class="section">
+<div class="panel"><div class="panelhead"><h3>کارهای گروهی</h3><span class="tag">نسخه نمایشی</span></div><div class="empty">👥<b>باهم منظم‌تر پیش بروید</b>در نسخه فعلی، اطلاعات فقط روی همین دستگاه ذخیره می‌شود. برای همکاری واقعی چندنفره، سرور و حساب کاربری لازم است.</div><button class="btn soft full" id="shareBtn">اشتراک‌گذاری معرفی کارراه</button></div>
+</section>
+<section id="reports" class="section">
+<div class="panel"><h3>گزارش عملکرد</h3><div class="stats"><div class="stat"><b id="reportTotal">۰</b><span>ثبت‌شده</span></div><div class="stat"><b id="reportDone">۰</b><span>تکمیل‌شده</span></div><div class="stat"><b id="reportRate">۰٪</b><span>نرخ تکمیل</span></div></div><p class="muted" id="reportText">با ثبت چند کار، گزارش عملکردت اینجا نمایش داده می‌شود.</p></div>
+<div class="panel"><h3>پشتیبان‌گیری از اطلاعات</h3><p class="muted">اطلاعات این نسخه در حافظه همین مرورگر ذخیره می‌شود. برای انتقال به گوشی دیگر، خروجی بگیر.</p><div class="row"><button class="btn soft" id="exportBtn" style="flex:1">دریافت پشتیبان</button><label class="btn soft" style="flex:1;text-align:center;margin:0;cursor:pointer">بازیابی پشتیبان<input id="importFile" type="file" accept="application/json" hidden></label></div></div>
+</section>
+<section id="settings" class="section">
+ <div class="panel"><div class="panelhead"><h3>🎨 ظاهر و شخصی‌سازی</h3><span class="tag">قابل تغییر</span></div>
+ <label class="muted" for="userName">نام نمایشی</label><input id="userName" maxlength="24" placeholder="مثلاً بهنام" style="margin:7px 0 12px">
+ <div class="muted" style="margin-bottom:8px">انتخاب رنگ برنامه</div>
+ <div class="themegrid">
+  <button class="themechoice" data-theme="green"><i style="background:linear-gradient(135deg,#087f70,#11b99b)"></i>سبز و فیروزه‌ای</button>
+  <button class="themechoice" data-theme="sunny"><i style="background:linear-gradient(135deg,#ffb52e,#ff8138)"></i>آفتابی</button>
+  <button class="themechoice" data-theme="ocean"><i style="background:linear-gradient(135deg,#2876e8,#25b6d2)"></i>آبی اقیانوسی</button>
+  <button class="themechoice" data-theme="berry"><i style="background:linear-gradient(135deg,#8b5bd6,#e45b9d)"></i>بنفش و صورتی</button>
+ </div>
+ <div class="muted" style="margin:14px 0 8px">اندازه نوشته‌ها</div><div class="row"><button class="btn soft" id="fontDown">الف−</button><button class="btn soft" id="fontReset">عادی</button><button class="btn soft" id="fontUp">الف+</button></div>
+ </div>
+ <div class="panel"><div class="panelhead"><h3>✨ استیکرهای مفهومی کارراه</h3><span class="muted">انتخاب نشان همراه</span></div><div class="stickers" id="stickerGrid">
+  <button data-sticker="🤖"><span>🤖</span>یار هوشمند</button><button data-sticker="🎯"><span>🎯</span>هدف‌گذاری</button><button data-sticker="🌱"><span>🌱</span>رشد روزانه</button><button data-sticker="⭐"><span>⭐</span>درخشش</button><button data-sticker="🐝"><span>🐝</span>پرتلاش</button><button data-sticker="🏆"><span>🏆</span>موفقیت</button><button data-sticker="💡"><span>💡</span>ایده تازه</button><button data-sticker="🧭"><span>🧭</span>مسیر درست</button><button data-sticker="💚"><span>💚</span>تعهد</button><button data-sticker="🚀"><span>🚀</span>پیشرفت</button>
+ </div><p class="muted">نشان انتخابی کنار عنوان برنامه نمایش داده می‌شود. استیکرها در این نسخه بخشی از رابط برنامه‌اند و هنوز بسته قابل ارسال در ایتا نیستند.</p></div>
+ <div class="panel"><h3>🔐 حریم خصوصی و داده‌ها</h3><p class="muted">اطلاعات کارها در حافظه محلی همین دستگاه ذخیره می‌شود. برای انتقال یا نگهداری نسخه پشتیبان از بخش گزارش استفاده کن.</p><button class="btn danger full" id="clearAll">حذف همه کارها از این دستگاه</button></div>
+ <div class="panel"><h3>ℹ️ درباره کارراه</h3><p class="muted">نسخه آزمایشی ۱.۱ · دستیار برنامه‌ریزی و پیگیری کارها</p></div>
+</section>
+</main>
+</div>
+<nav class="bottom"><div class="bottominner">
+<button class="nav active" data-page="home"><strong>⌂</strong>خانه</button><button class="nav" data-page="tasks"><strong>☷</strong>کارها</button><button class="nav" data-page="groups"><strong>♧</strong>گروهی</button><button class="nav" data-page="reports"><strong>▥</strong>گزارش</button>
+</div></nav>
+<div class="modal" id="editModal"><div class="sheet"><div class="row" style="justify-content:space-between"><h3>ویرایش کار</h3><button class="mini" id="closeModal">✕</button></div><input id="editId" type="hidden"><label>عنوان کار یا تعهد</label><textarea id="editTitle"></textarea><div class="formgrid"><div><label>تاریخ</label><input id="editDate" type="date"></div><div><label>ساعت</label><input id="editTime" type="time"></div></div><label>مسئول / یادداشت (اختیاری)</label><input id="editNote" placeholder="مثلاً: پیگیری با واحد اداری"><button class="btn primary full" id="saveEdit">ذخیره تغییرات</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const today=()=>new Date().toISOString().slice(0,10);
+let tasks=load(),filter='all';
+function load(){try{return JSON.parse(localStorage.getItem('karrah_tasks')||'[]')}catch(e){return []}}
+function save(){localStorage.setItem('karrah_tasks',JSON.stringify(tasks));render()}
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function dateLabel(d){if(!d)return 'بدون تاریخ';if(d===today())return 'امروز';let x=new Date(d+'T00:00:00');return new Intl.DateTimeFormat('fa-IR',{weekday:'short',month:'short',day:'numeric'}).format(x)}
+function isLate(t){return !t.done&&t.date&&t.date<today()}
+function createTask(title,date,time,note=''){title=title.trim();if(!title){toast('اول عنوان کار را بنویس.');return}tasks.unshift({id:Date.now().toString()+Math.random().toString(16).slice(2),title,date,time,note,done:false,created:new Date().toISOString()});$('quickText').value='';$('quickDate').value='';$('quickTime').value='';save();toast('کار با موفقیت ثبت شد.')}
+function itemHTML(t){return `<div class="task ${t.done?'done':''}"><input class="check" type="checkbox" ${t.done?'checked':''} data-check="${t.id}" aria-label="تغییر وضعیت"><div class="taskmain"><div class="tasktitle">${esc(t.title)}</div><div class="meta"><span>${dateLabel(t.date)}${t.time?' · '+esc(t.time):''}</span>${t.note?'<span>• '+esc(t.note)+'</span>':''}${isLate(t)?'<span class="tag late">عقب‌افتاده</span>':''}${t.done?'<span class="tag">تکمیل‌شده</span>':''}</div></div><div class="taskactions"><button class="mini" data-edit="${t.id}" aria-label="ویرایش">✎</button><button class="mini" data-delete="${t.id}" aria-label="حذف">×</button></div></div>`}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let done=tasks.filter(t=>t.done).length,pending=tasks.length-done;$('totalCount').textContent=fa(tasks.length);$('doneCount').textContent=fa(done);$('pendingCount').textContent=fa(pending);$('reportTotal').textContent=fa(tasks.length);$('reportDone').textContent=fa(done);$('reportRate').textContent=fa(tasks.length?Math.round(done/tasks.length*100):0)+'٪';$('reportText').textContent=tasks.length?`تا این لحظه ${fa(done)} کار از ${fa(tasks.length)} کار ثبت‌شده را به پایان رسانده‌ای.`:'با ثبت چند کار، گزارش عملکردت اینجا نمایش داده می‌شود.';
+let todayTasks=tasks.filter(t=>!t.done&&(!t.date||t.date<=today())).slice(0,5);$('todayList').innerHTML=todayTasks.length?todayTasks.map(itemHTML).join(''):'<div class="empty">🌱<b>فعلاً کار فوری نداری</b>یک کار یا تعهد جدید ثبت کن.</div>';
+let q=($('searchBox')?.value||'').trim();let list=tasks.filter(t=>(!q||t.title.includes(q)||String(t.note||'').includes(q))&&(filter==='all'||(filter==='done'&&t.done)||(filter==='pending'&&!t.done)||(filter==='late'&&isLate(t))));$('taskList').innerHTML=list.length?list.map(itemHTML).join(''):'<div class="empty">چیزی برای نمایش وجود ندارد.</div>';$('taskSummary').textContent=fa(list.length)+' مورد';
+}
+function showPage(p){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('addBtn').onclick=()=>createTask($('quickText').value,$('quickDate').value,$('quickTime').value);
+$('allTasksBtn').onclick=()=>showPage('tasks');
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('searchBox').oninput=render;
+document.addEventListener('click',e=>{let c=e.target.closest('[data-check]');if(c){let t=tasks.find(x=>x.id===c.dataset.check);if(t){t.done=c.checked;save()}return}let d=e.target.closest('[data-delete]');if(d){if(confirm('این کار حذف شود؟')){tasks=tasks.filter(x=>x.id!==d.dataset.delete);save();toast('کار حذف شد.')}return}let ed=e.target.closest('[data-edit]');if(ed){let t=tasks.find(x=>x.id===ed.dataset.edit);if(t){$('editId').value=t.id;$('editTitle').value=t.title;$('editDate').value=t.date||'';$('editTime').value=t.time||'';$('editNote').value=t.note||'';$('editModal').classList.add('show')}return}});
+$('closeModal').onclick=()=>$('editModal').classList.remove('show');$('editModal').onclick=e=>{if(e.target===$('editModal'))$('editModal').classList.remove('show')};
+$('saveEdit').onclick=()=>{let t=tasks.find(x=>x.id===$('editId').value);if(!t)return;t.title=$('editTitle').value.trim();if(!t.title){toast('عنوان نمی‌تواند خالی باشد.');return}t.date=$('editDate').value;t.time=$('editTime').value;t.note=$('editNote').value;save();$('editModal').classList.remove('show');toast('تغییرات ذخیره شد.')};
+$('voiceBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود؛ متن را تایپ کن.');return}let r=new SR();r.lang='fa-IR';r.interimResults=false;r.onresult=e=>{$('quickText').value+=($('quickText').value?' ':'')+e.results[0][0].transcript};r.onerror=()=>toast('تشخیص صدا انجام نشد. دوباره تلاش کن.');r.start();toast('گوش می‌دهم؛ صحبت کن.')};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(tasks,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='karrah-backup.json';a.click();URL.revokeObjectURL(a.href);toast('فایل پشتیبان آماده شد.')};
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;tasks=x;save();toast('اطلاعات بازیابی شد.')}catch(_){toast('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)};
+$('shareBtn').onclick=async()=>{let data={title:'کارراه',text:'کارراه؛ دستیار هوشمند برنامه‌ریزی و پیگیری کارها.'};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{navigator.clipboard?.writeText(data.text);toast('متن معرفی کپی شد.')}};
+
+// Personalization settings: stored locally and applied immediately.
+const prefs=(()=>{try{return JSON.parse(localStorage.getItem('karrah_prefs')||'{}')}catch(e){return {}}})();
+const palettes={green:['#087f70','#11a58e','#f5f8ff'],sunny:['#d97812','#ffad24','#fff9ed'],ocean:['#236bd0','#27a9d2','#f0f7ff'],berry:['#8053c8','#df5b9c','#fff5fb']};
+function applyPrefs(){let p=prefs.theme||'green',c=palettes[p]||palettes.green;document.documentElement.style.setProperty('--green',c[0]);document.documentElement.style.setProperty('--green2',c[1]);document.documentElement.style.setProperty('--bg',c[2]);document.body.style.background=c[2];document.querySelectorAll('.themechoice').forEach(b=>b.classList.toggle('selected',b.dataset.theme===p));document.querySelectorAll('[data-sticker]').forEach(b=>b.classList.toggle('selected',b.dataset.sticker===(prefs.sticker||'🤖')));document.querySelector('.logo').textContent=prefs.sticker||'✦';let n=(prefs.name||'').trim();$('greeting').textContent=(n?'سلام '+n+'! ':'سلام! ')+'آماده‌ای؟';document.body.style.fontSize=(prefs.font||14)+'px';}
+$('settingsBtn').onclick=()=>showPage('settings');
+$('userName').value=prefs.name||'';$('userName').onchange=()=>{prefs.name=$('userName').value.trim();localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs()};
+document.querySelectorAll('.themechoice').forEach(b=>b.onclick=()=>{prefs.theme=b.dataset.theme;localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs()});
+document.querySelectorAll('[data-sticker]').forEach(b=>b.onclick=()=>{prefs.sticker=b.dataset.sticker;localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs();toast('نشان همراهت تغییر کرد.')});
+$('fontDown').onclick=()=>{prefs.font=Math.max(12,(prefs.font||14)-1);localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs()};$('fontUp').onclick=()=>{prefs.font=Math.min(19,(prefs.font||14)+1);localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs()};$('fontReset').onclick=()=>{prefs.font=14;localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs()};
+$('clearAll').onclick=()=>{if(confirm('همه کارهای ذخیره‌شده برای همیشه از این دستگاه حذف شوند؟')){tasks=[];save();toast('فهرست کارها پاک شد.')}};
+applyPrefs();
+const h=new Date().getHours();$('greeting').textContent=h<11?'صبح بخیر! آماده‌ای؟':h<17?'روزت پربار! آماده‌ای؟':'شب بخیر! کارهایت را مرتب کنیم.';
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
