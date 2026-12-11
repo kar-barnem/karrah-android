@@ -30,6 +30,7 @@ class MainActivity : Activity() {
     private val exportRequest = 503
     private val excelRequest = 504
     private val photoRequest = 505
+    private val backgroundRequest = 506
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -97,6 +98,13 @@ class MainActivity : Activity() {
                 type = "image/*"
             }
             startActivityForResult(i, photoRequest)
+        } }
+        @JavascriptInterface fun chooseBackground() { runOnUiThread {
+            val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "image/*"
+            }
+            startActivityForResult(i, backgroundRequest)
         } }
     }
 
@@ -183,6 +191,19 @@ class MainActivity : Activity() {
                         web.evaluateJavascript("window.receiveContactPhoto('data:image/jpeg;base64,$encoded')", null)
                     }
                 } catch (_: Exception) { web.evaluateJavascript("window.receiveContactPhoto('')", null) }
+            }
+            backgroundRequest -> data.data?.let { uri ->
+                try {
+                    val bitmap = contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
+                    if (bitmap != null) {
+                        val scale = minOf(1f, 1100f / maxOf(bitmap.width, bitmap.height))
+                        val scaled = Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt().coerceAtLeast(1), (bitmap.height * scale).toInt().coerceAtLeast(1), true)
+                        val out = ByteArrayOutputStream()
+                        scaled.compress(Bitmap.CompressFormat.JPEG, 62, out)
+                        val encoded = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                        web.evaluateJavascript("window.receiveBackgroundImage('data:image/jpeg;base64,$encoded')", null)
+                    }
+                } catch (_: Exception) { web.evaluateJavascript("window.receiveBackgroundImage('')", null) }
             }
         }
     }
