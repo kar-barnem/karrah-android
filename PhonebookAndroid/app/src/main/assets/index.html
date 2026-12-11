@@ -16,6 +16,56 @@
 .about-card strong{display:block;color:#2448c8;font-size:16px}
 .about-card .designer{font-weight:900;font-size:18px;margin:6px 0;color:#172554}
 .about-card small{display:block;color:#657493;font-size:12px;line-height:1.9}
+
+/* Airport visual refresh: compact icons, visible wallpaper, aviation identity */
+.app{padding:12px 12px 28px}
+body{background-color:#eaf3fb}
+.hero{border-radius:24px;padding:18px 17px 20px;background-image:linear-gradient(135deg,#102d56ee,#176b91e8 58%,#28a9bdde),repeating-linear-gradient(135deg,transparent 0 22px,#ffffff0c 22px 24px);box-shadow:0 12px 28px #123b5a2a}
+.hero:before{content:"";position:absolute;right:-28px;bottom:-48px;width:210px;height:110px;border:2px dashed #ffffff48;border-radius:50%;transform:rotate(-18deg)}
+.brand{font-size:18px;letter-spacing:-.3px}.brand small{font-size:11px}
+.aviation-mascot{min-width:60px;height:50px;border-radius:17px}
+.aviation-mascot span{font-size:27px}.aviation-mascot b{font-size:22px}
+.voice{margin-top:17px;padding:12px;font-size:15px;border-radius:18px}
+.mic{font-size:21px}
+.search{background:#ffffffd9;border:1px solid #d6e5f1;backdrop-filter:blur(8px)}
+.search button{background:#e5f3fa;color:#145879}
+.filter{background:#ffffffd9;border-color:#d6e5f1}
+.stats{gap:8px}.stat{background:#ffffffc9;border:1px solid #e0edf5;backdrop-filter:blur(7px);padding:10px 7px;border-radius:15px}.stat b{font-size:18px;color:#176b91}.stat span{font-size:10px}
+.sectionhead{margin:16px 3px 9px}.sectionhead strong{font-size:15px;color:#164b6a}.sectionhead small{font-size:10px;color:#66869a}
+.actions{gap:8px}
+.action{min-height:67px;padding:9px 10px;gap:8px;border-radius:16px;font-size:12px;line-height:1.7;background-image:linear-gradient(135deg,#ffffffb8,#ffffff55);border:1px solid #ffffffb8;box-shadow:0 5px 13px #153d5815}
+.action span{width:34px;height:34px;min-width:34px;padding:0;font-size:19px;border-radius:13px;background:linear-gradient(145deg,#ffffff,#e9f4fa);box-shadow:0 3px 8px #153d5818}
+.action span:before{width:15px;height:15px;top:-3px;left:4px}.action span:after{width:13px;height:13px;top:-2px;right:4px}
+.green{background-color:#c8f0df}.orange{background-color:#ffebc8}.purple{background-color:#e3e9ff}.pink{background-color:#fce2ed}
+.contact{background:#ffffffdc;border:1px solid #e0edf5;border-radius:16px;padding:10px;gap:9px;backdrop-filter:blur(7px)}
+.avatar{width:39px;height:39px;border-radius:13px;font-size:18px;background:linear-gradient(145deg,#d9f3fb,#e5eaff)}
+.avatar img{width:39px!important;height:39px!important;border-radius:13px!important}
+.info b{font-size:13px;color:#173f5a}.info small{font-size:11px;color:#668196}
+.contact .call,.contact .edit{padding:8px;border-radius:10px;font-size:15px}
+.bottom button{background:#ffffffd9;border:1px solid #dfebf3;color:#245a75;border-radius:13px;font-size:11px}
+.modal{background:#0b2947a6;backdrop-filter:blur(5px)}
+.sheet,.settings-panel{border:1px solid #dceaf2;background:linear-gradient(160deg,#fff 0%,#f7fbff 100%)}
+.sheet h3,.screen-head h3{color:#174c69}
+.back-btn{background:linear-gradient(145deg,#e1f3fa,#dce8ff);color:#176b91}
+.field label{color:#426d84;font-weight:700}
+.field input,.field textarea,.field select{border-color:#d6e6ef;background:#fbfdff;border-radius:11px}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#38a2bf;box-shadow:0 0 0 3px #38a2bf20}
+.primary{background:linear-gradient(120deg,#145879,#218ca8)!important}
+.secondary{background:#eaf3f8;color:#315d73}
+.settings-panel{background:linear-gradient(160deg,#fff,#f2f8fc)}
+.setting-label{color:#155b7c;font-size:13px}
+.setting-grid{gap:7px}
+.setting-choice{min-height:42px;padding:8px 9px;font-size:12px;border:1px solid #dce9f1;border-radius:14px;background:linear-gradient(145deg,#fff,#edf6fb);color:#285a73}
+.settings-btn{background:#ffffff26}
+.about-card{background:linear-gradient(135deg,#e5f5fb,#edf0ff 58%,#fff5e7);border-color:#d5e8f2}
+.about-card strong{color:#155b7c}
+.about-card .designer{font-size:16px}
+.toast{background:#123d58;box-shadow:0 7px 22px #092b4438}
+.empty{background:#ffffffbd;border:1px dashed #b9d5e4;color:#55778d}
+.pdf-item{background:#eef6fa}
+.pdf-head{color:#176b91}
+@media(max-width:380px){.action{font-size:11px;padding:8px;gap:6px}.action span{width:30px;height:30px;min-width:30px;font-size:17px}.brand{font-size:16px}}
+
 </style></head><body><main class="app">
 <header class="hero"><div class="top"><div class="brand">دفترچه تلفن هوشمند فرودگاهی<small>ارتباطات سریع و هوشمند فرودگاهیان</small></div><div style="display:flex;gap:8px;align-items:center"><button class="settings-btn" onclick="openSettings()">⚙️</button><div class="mascot aviation-mascot" id="appLogo"><span>📞</span><b>✈</b></div></div></div><button class="voice" onclick="voiceSearch()"><span class="mic">🎙️</span> جستجو با گفتن نام مخاطب</button><div class="hint">مثلاً بگو: «علی رضایی»</div></header>
 <div class="search"><input id="query" placeholder="جستجوی نام، شماره یا مشخصات..." oninput="render()"><button onclick="voiceSearch()">🎤 صوتی</button></div>
