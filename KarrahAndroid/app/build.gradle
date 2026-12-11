@@ -1,4 +1,7 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
 android {
     namespace 'ir.karrah.app'
     compileSdk 35
@@ -6,14 +9,7 @@ android {
         applicationId 'ir.karrah.app'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
-    }
-    buildTypes {
-        release {
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
+        versionCode 2
+        versionName '1.0.1'
     }
 }
