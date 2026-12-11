@@ -5,6 +5,7 @@ on:
     branches: [main, master]
     paths:
       - "KarrahAndroid.zip"
+      - "KarrahAndroid/**"
       - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 
