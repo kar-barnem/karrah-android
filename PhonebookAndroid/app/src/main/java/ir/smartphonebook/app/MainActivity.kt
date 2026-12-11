@@ -67,7 +67,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun importExcel() { runOnUiThread {
             val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
-                type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                type = "*/*"
                 putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/octet-stream"))
             }
             startActivityForResult(i, excelRequest)
