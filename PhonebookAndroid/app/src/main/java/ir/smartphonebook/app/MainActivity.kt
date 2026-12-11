@@ -4,6 +4,8 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.core.content.FileProvider
+import java.io.File
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.Base64
@@ -56,6 +58,23 @@ class MainActivity : Activity() {
                 putExtra(Intent.EXTRA_TITLE, "phonebook-backup.json")
             }
             startActivityForResult(i, exportRequest)
+        } }
+        @JavascriptInterface fun shareData(json: String) { runOnUiThread {
+            try {
+                val folder = File(cacheDir, "shared").apply { mkdirs() }
+                val backup = File(folder, "phonebook-backup.json")
+                backup.writeText(json, Charsets.UTF_8)
+                val uri = FileProvider.getUriForFile(this@MainActivity, "$packageName.fileprovider", backup)
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "application/json"
+                    putExtra(Intent.EXTRA_STREAM, uri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    clipData = android.content.ClipData.newUri(contentResolver, "phonebook-backup.json", uri)
+                }
+                startActivity(Intent.createChooser(send, "اشتراک‌گذاری نسخه پشتیبان دفترچه تلفن"))
+            } catch (e: Exception) {
+                android.widget.Toast.makeText(this@MainActivity, "ساخت فایل اشتراک‌گذاری ناموفق بود", android.widget.Toast.LENGTH_LONG).show()
+            }
         } }
         @JavascriptInterface fun importData() { runOnUiThread {
             val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
