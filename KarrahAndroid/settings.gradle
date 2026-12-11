@@ -1,1 +1,18 @@
-pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }; dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }; rootProject.name='Karrah'; include ':app'
+pluginManagement {
+    repositories {
+        maven { url 'https://maven-central-eu.storage-download.googleapis.com/maven2/' }
+        google()
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        maven { url 'https://maven-central-eu.storage-download.googleapis.com/maven2/' }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'Karrah'
+include ':app'
