@@ -67,6 +67,25 @@ header{background:#ffffffa8;border:1px solid #ffffff;border-radius:20px;margin-t
 .nav strong{font-size:22px}
 @media(max-width:390px){.logogrid{grid-template-columns:repeat(3,minmax(0,1fr))}.stickers{grid-template-columns:repeat(3,minmax(0,1fr))}.logo-art{width:48px;height:48px}}
 
+
+/* Karrah concept refresh: richer shortcut tiles and road-arrow brand mark. */
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.feature-tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 5px 12px;border-radius:18px;border:1px solid #fff;background:linear-gradient(145deg,#fff,#f1f6ff);box-shadow:0 7px 18px #3d5d8714;color:#263f56;transition:transform .16s,box-shadow .16s}
+.feature-tile:active{transform:scale(.97);box-shadow:0 3px 9px #3d5d8714}
+.feature-tile span{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;font-size:24px;background:linear-gradient(145deg,#e4f4ff,#f1e8ff);box-shadow:inset 0 1px 2px #fff,0 4px 10px #3d5d8715}
+.feature-tile:nth-child(2) span{background:linear-gradient(145deg,#fff0cf,#ffe4e8)}
+.feature-tile:nth-child(3) span{background:linear-gradient(145deg,#dff9ec,#e8f4ff)}
+.feature-tile:nth-child(4) span{background:linear-gradient(145deg,#f3e7ff,#ffe7f1)}
+.feature-tile:nth-child(5) span{background:linear-gradient(145deg,#e3f3ff,#e6fff6)}
+.feature-tile:nth-child(6) span{background:linear-gradient(145deg,#fff0d9,#fff6e8)}
+.feature-tile b{font-size:11px;white-space:nowrap}
+.feature-tile small{font-size:9px;color:#7a8a9b}
+.hero{background:linear-gradient(120deg,#073b83 0%,#075fb4 48%,#3159c7 100%);box-shadow:0 14px 28px #174e9b30}
+.hero:before{content:'➜';position:absolute;left:16px;bottom:-22px;font-size:112px;font-weight:900;color:#ffffff12;transform:rotate(-35deg)}
+.logo{background:linear-gradient(145deg,#073b83,#087bd1);border:1px solid #8bc7ff;box-shadow:0 8px 20px #064b9b45}
+.welcome-art{background:linear-gradient(120deg,#fff1c9 0%,#ffe4ec 48%,#e0f2ff 100%)}
+@media(max-width:360px){.feature-grid{gap:6px}.feature-tile{padding:10px 3px}.feature-tile span{width:37px;height:37px}}
+
 </style>
 </head>
 <body>
@@ -74,8 +93,32 @@ header{background:#ffffffa8;border:1px solid #ffffff;border-radius:20px;margin-t
 <header><div class="brand"><div class="logo">🤖</div><div><h1>کارراه</h1><small>دستیار هوشمند زندگی و کار</small></div></div><button class="iconbtn" id="settingsBtn" aria-label="تنظیمات">⚙</button></header>
 <main id="home" class="section active">
 <div class="hero"><div class="eyebrow">🌈 امروز را هوشمندانه مدیریت کن</div><h2 id="greeting">سلام! آماده‌ای؟</h2><p>کارها و قول‌هایت را ثبت کن؛ کارراه کمک می‌کند چیزی از قلم نیفتد. 💚</p></div>
-<div class="welcome-art"><div class="welcome-copy"><b><span id="mascotSticker">🤖</span> دوست کوچولوی کارراه</b><span>قدم‌های کوچک امروز، موفقیت‌های بزرگ فرداست!<br>با انرژی شروع کن و بدرخش ⭐</span></div><svg class="mascot-art" viewBox="0 0 180 160" role="img" aria-label="تصویر ربات شاد کارراه"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20c9a4"/><stop offset="1" stop-color="#287ee8"/></linearGradient><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf7ff"/></linearGradient></defs><circle cx="92" cy="82" r="67" fill="#ffffff70"/><path d="M88 17v12" stroke="#3678cf" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="12" r="7" fill="#ffb52e"/><rect x="39" y="35" width="100" height="82" rx="27" fill="url(#rb)"/><rect x="49" y="45" width="80" height="61" rx="20" fill="url(#face)"/><circle cx="73" cy="72" r="6" fill="#2875c9"/><circle cx="105" cy="72" r="6" fill="#2875c9"/><path d="M76 88q13 13 27 0" fill="none" stroke="#f08b67" stroke-width="4" stroke-linecap="round"/><rect x="24" y="57" width="13" height="31" rx="7" fill="#ffb52e"/><rect x="141" y="57" width="13" height="31" rx="7" fill="#ffb52e"/><rect x="58" y="116" width="22" height="21" rx="8" fill="#287ee8"/><rect x="99" y="116" width="22" height="21" rx="8" fill="#287ee8"/><path d="M24 128l9-10 8 8 12-15" fill="none" stroke="#20b88f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M145 27l4 9 10 1-8 6 2 10-8-6-9 5 3-10-7-7 10-1z" fill="#ffbd36"/><circle cx="27" cy="30" r="5" fill="#ed78a5"/><circle cx="154" cy="119" r="5" fill="#ed78a5"/><path d="M19 100l4 5 7-1-4 6 2 7-6-4-6 3 2-7-4-5 7 1z" fill="#ffbd36"/></svg></div>
+<div class="welcome-art"><div class="welcome-copy"><b><span id="mascotSticker">🤖</span> دوست کوچولوی کارراه</b><span>قدم‌های کوچک امروز، موفقیت‌های بزرگ فرداست!<br>با انرژی شروع کن و بدرخش ⭐</span></div><svg class="mascot-art" viewBox="0 0 180 160" role="img" aria-label="شخصیت کارتونی دوست کارراه">
+<defs><linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#16c39a"/><stop offset="1" stop-color="#0878b8"/></linearGradient><linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd9ad"/><stop offset="1" stop-color="#f2a66f"/></linearGradient></defs>
+<circle cx="92" cy="83" r="72" fill="#ffffff85"/>
+<path d="M25 154q4-39 38-45h57q35 7 39 45" fill="url(#shirt)"/>
+<path d="M70 105l20 24 22-24" fill="#fff" opacity=".92"/>
+<rect x="77" y="91" width="30" height="28" rx="12" fill="url(#skin)"/>
+<ellipse cx="92" cy="66" rx="43" ry="48" fill="url(#skin)"/>
+<path d="M49 66q-8-42 26-51 40-17 58 20 7 12 1 36-8-17-20-24-26 13-59 5l-7 21z" fill="#3a241c"/>
+<path d="M54 46q9-31 39-32 31-1 43 26-20-12-34-11-22 16-48 17z" fill="#533126"/>
+<ellipse cx="76" cy="68" rx="5" ry="7" fill="#fff"/><ellipse cx="108" cy="68" rx="5" ry="7" fill="#fff"/>
+<circle cx="77" cy="69" r="3" fill="#263e61"/><circle cx="109" cy="69" r="3" fill="#263e61"/>
+<path d="M79 88q13 13 27 0" fill="none" stroke="#a94f48" stroke-width="4" stroke-linecap="round"/>
+<circle cx="61" cy="82" r="7" fill="#f28f7d" opacity=".55"/><circle cx="123" cy="82" r="7" fill="#f28f7d" opacity=".55"/>
+<path d="M28 119l-9 24 27 9M151 118l10 23-26 10" fill="none" stroke="#0c8b87" stroke-width="13" stroke-linecap="round"/>
+<path d="M151 36l5 11 12 1-9 8 3 12-11-7-10 6 3-12-9-8 12-1z" fill="#ffbf35"/>
+<circle cx="34" cy="37" r="5" fill="#ed78a5"/><circle cx="147" cy="96" r="4" fill="#26b99a"/>
+</svg>></div>
 <div class="quick-colors"><div class="quick-color"><span>🎯</span><b>هدف امروز</b></div><div class="quick-color"><span>🌱</span><b>رشد و پیشرفت</b></div><div class="quick-color"><span>🏆</span><b>موفقیت‌ها</b></div></div>
+<div class="feature-grid" aria-label="دسترسی سریع">
+<button class="feature-tile" data-shortcut="tasks"><span>📋</span><b>مدیریت کارها</b><small>ثبت و پیگیری</small></button>
+<button class="feature-tile" data-shortcut="settings"><span>⚙️</span><b>تنظیمات شخصی</b><small>ظاهر دلخواه</small></button>
+<button class="feature-tile" data-shortcut="guide"><span>📖</span><b>راهنمای کارراه</b><small>شروع آسان</small></button>
+<button class="feature-tile" data-shortcut="reports"><span>📊</span><b>گزارش عملکرد</b><small>پیشرفت روزانه</small></button>
+<button class="feature-tile" data-shortcut="groups"><span>🤝</span><b>همراهی گروهی</b><small>کارهای مشترک</small></button>
+<button class="feature-tile" data-shortcut="stickers"><span>✨</span><b>لوگو و استیکر</b><small>شخصی‌سازی</small></button>
+</div>
 <div class="stats"><div class="stat"><b id="totalCount">۰</b><span>کل کارها</span></div><div class="stat"><b id="doneCount">۰</b><span>انجام‌شده</span></div><div class="stat"><b id="pendingCount">۰</b><span>باقی‌مانده</span></div></div>
 <div class="panel"><div class="panelhead"><h3>✍️ ثبت سریع کار یا تعهد</h3><span class="muted">متن یا صدا</span></div>
 <textarea id="quickText" placeholder="مثلاً: فردا ساعت ۹ برای تمدید بیمه اقدام کنم..."></textarea>
@@ -145,6 +188,12 @@ let q=($('searchBox')?.value||'').trim();let list=tasks.filter(t=>(!q||t.title.i
 }
 function showPage(p){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(p).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('[data-shortcut]').forEach(b=>b.onclick=()=>{
+ const p=b.dataset.shortcut;
+ if(p==='guide'){toast('برای شروع، یک کار را در کادر ثبت سریع وارد و ثبت کن.');return}
+ if(p==='stickers'){showPage('settings');document.getElementById('stickerGrid').scrollIntoView({behavior:'smooth',block:'center'});return}
+ showPage(p);
+});
 $('addBtn').onclick=()=>createTask($('quickText').value,$('quickDate').value,$('quickTime').value);
 $('allTasksBtn').onclick=()=>showPage('tasks');
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
@@ -160,11 +209,14 @@ $('shareBtn').onclick=async()=>{let data={title:'کارراه',text:'کاررا�
 // Colorful illustrated logo badges inspired by the Karrah concept sheet.
 const logoSymbols={robot:'🤖',target:'🎯',compass:'🧭',rocket:'🚀',growth:'📈',trophy:'🏆',mountain:'🏔️',idea:'💡',check:'✅',checklist:'📋',star:'⭐',runner:'🏃',path:'🛣️',medal:'🥇',team:'🤝',spark:'✨'};
 const logoColors={robot:['#13b99a','#277ee8'],target:['#ff795c','#ffbd36'],compass:['#3b83e9','#27c5b0'],rocket:['#8c63df','#f06a91'],growth:['#15b88e','#8fd64b'],trophy:['#ffb52e','#f27a42'],mountain:['#277bd4','#26b99a'],idea:['#ffc83d','#ff8a45'],check:['#16b98d','#3a87e8'],checklist:['#3284d7','#7a65d7'],star:['#ffb52e','#f06b8c'],runner:['#14b99b','#2d8be2'],path:['#25b99b','#317bd9'],medal:['#f5a72c','#e66b54'],team:['#3986df','#8b62d5'],spark:['#e66ba7','#8d65dc']};
-function logoSvg(id){const e=logoSymbols[id]||logoSymbols.robot,c=logoColors[id]||logoColors.robot;return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="50" cy="50" r="47" fill="url(#g)"/><circle cx="50" cy="50" r="41" fill="#ffffff" opacity=".14"/><path d="M17 33Q50 2 83 33" fill="none" stroke="url(#shine)" stroke-width="8" stroke-linecap="round"/><text x="50" y="67" text-anchor="middle" font-size="48" font-family="sans-serif">'+e+'</text><circle cx="78" cy="22" r="5" fill="#fff" opacity=".85"/><circle cx="22" cy="76" r="3" fill="#fff" opacity=".8"/></svg>'}
+function logoSvg(id){
+if(id==='path')return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="roadbg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06448f"/><stop offset="1" stop-color="#087ed0"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="28" fill="url(#roadbg)"/><path d="M19 80Q36 53 53 45T78 18" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/><path d="M19 80Q36 53 53 45T78 18" fill="none" stroke="#174c91" stroke-width="13" stroke-linecap="round"/><path d="M19 80Q36 53 53 45T78 18" fill="none" stroke="#ffd23f" stroke-width="5" stroke-dasharray="8 8" stroke-linecap="round"/><path d="M66 18l19-4-4 19" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M65 19l20-5-5 20" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const e=logoSymbols[id]||logoSymbols.robot,c=logoColors[id]||logoColors.robot;
+return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="50" cy="50" r="47" fill="url(#g)"/><circle cx="50" cy="50" r="41" fill="#ffffff" opacity=".14"/><path d="M17 33Q50 2 83 33" fill="none" stroke="url(#shine)" stroke-width="8" stroke-linecap="round"/><text x="50" y="67" text-anchor="middle" font-size="48" font-family="sans-serif">'+e+'</text><circle cx="78" cy="22" r="5" fill="#fff" opacity=".85"/><circle cx="22" cy="76" r="3" fill="#fff" opacity=".8"/></svg>'}
 // Personalization settings: stored locally and applied immediately.
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('karrah_prefs')||'{}')}catch(e){return {}}})();
 const palettes={green:['#087f70','#11a58e','#f1fff8'],sunny:['#d97812','#ffad24','#fff8e9'],ocean:['#236bd0','#27a9d2','#eef7ff'],berry:['#8053c8','#df5b9c','#fff2fa']};
-function applyPrefs(){let p=prefs.theme||'green',c=palettes[p]||palettes.green;document.documentElement.style.setProperty('--green',c[0]);document.documentElement.style.setProperty('--green2',c[1]);document.documentElement.style.setProperty('--bg',c[2]);document.body.style.background='radial-gradient(ellipse at 4% 5%, '+c[1]+'22 0, transparent 34%),radial-gradient(ellipse at 96% 24%, '+c[0]+'20 0, transparent 35%),linear-gradient(145deg,'+c[2]+',#fffaf1 52%,#f0fbff)';document.querySelectorAll('.themechoice').forEach(b=>b.classList.toggle('selected',b.dataset.theme===p));document.querySelectorAll('[data-sticker]').forEach(b=>b.classList.toggle('selected',b.dataset.sticker===(prefs.sticker||'robot')));document.querySelector('.logo').innerHTML=logoSvg(prefs.logo||'robot');$('mascotSticker').innerHTML=logoSvg(prefs.sticker||'robot');let n=(prefs.name||'').trim();$('greeting').textContent=(n?'سلام '+n+'! ':'سلام! ')+'آماده‌ای؟';$('appTitle').value=prefs.title||'کارراه';document.querySelector('header h1').textContent=prefs.title||'کارراه';document.querySelectorAll('[data-logo]').forEach(b=>{b.classList.toggle('selected',b.dataset.logo===(prefs.logo||'robot'));b.querySelector('.logo-art').innerHTML=logoSvg(b.dataset.logo)});document.querySelectorAll('[data-sticker]').forEach(b=>{b.querySelector('.logo-art').innerHTML=logoSvg(b.dataset.sticker)});document.body.style.fontSize=(prefs.font||14)+'px';}
+function applyPrefs(){let p=prefs.theme||'green',c=palettes[p]||palettes.green;document.documentElement.style.setProperty('--green',c[0]);document.documentElement.style.setProperty('--green2',c[1]);document.documentElement.style.setProperty('--bg',c[2]);document.body.style.background='radial-gradient(ellipse at 4% 5%, '+c[1]+'22 0, transparent 34%),radial-gradient(ellipse at 96% 24%, '+c[0]+'20 0, transparent 35%),linear-gradient(145deg,'+c[2]+',#fffaf1 52%,#f0fbff)';document.querySelectorAll('.themechoice').forEach(b=>b.classList.toggle('selected',b.dataset.theme===p));document.querySelectorAll('[data-sticker]').forEach(b=>b.classList.toggle('selected',b.dataset.sticker===(prefs.sticker||'robot')));document.querySelector('.logo').innerHTML=logoSvg(prefs.logo||'path');$('mascotSticker').innerHTML=logoSvg(prefs.sticker||'robot');let n=(prefs.name||'').trim();$('greeting').textContent=(n?'سلام '+n+'! ':'سلام! ')+'آماده‌ای؟';$('appTitle').value=prefs.title||'کارراه';document.querySelector('header h1').textContent=prefs.title||'کارراه';document.querySelectorAll('[data-logo]').forEach(b=>{b.classList.toggle('selected',b.dataset.logo===(prefs.logo||'path'));b.querySelector('.logo-art').innerHTML=logoSvg(b.dataset.logo)});document.querySelectorAll('[data-sticker]').forEach(b=>{b.querySelector('.logo-art').innerHTML=logoSvg(b.dataset.sticker)});document.body.style.fontSize=(prefs.font||14)+'px';}
 $('settingsBtn').onclick=()=>showPage('settings');
 $('userName').value=prefs.name||'';$('userName').onchange=()=>{prefs.name=$('userName').value.trim();localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs()};
  $('appTitle').onchange=()=>{prefs.title=$('appTitle').value.trim()||'کارراه';localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs();toast('نام برنامه تغییر کرد.')};
