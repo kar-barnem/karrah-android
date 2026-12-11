@@ -34,6 +34,11 @@ class MainActivity : Activity() {
     }
 
     inner class PhonebookBridge {
+        @JavascriptInterface fun dial(number: String) { runOnUiThread {
+            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(number)))
+            startActivity(intent)
+        } }
+
         @JavascriptInterface fun speak(mode: String) { runOnUiThread { startSpeech(mode) } }
         @JavascriptInterface fun exportData(json: String) { runOnUiThread {
             exportJson = json
