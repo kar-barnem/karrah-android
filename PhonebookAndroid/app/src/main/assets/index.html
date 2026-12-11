@@ -51,5 +51,6 @@ function pdfObj(o){return {rowNo:o.rowNo||'',name:o.name||'',position:o.position
 function showPdfPreview(){$('pdfItems').innerHTML='<div class="pdf-head">موارد شناسایی‌شده: '+pdfCandidates.length.toLocaleString('fa-IR')+'</div>'+pdfCandidates.map((c,i)=>'<div class="pdf-item"><label><input type="checkbox" id="pdfsel'+i+'" checked> '+(i+1)+'. انتخاب برای افزودن</label><input id="pdfname'+i+'" value="'+esc(c.name)+'" placeholder="نام"><input id="pdfmobile'+i+'" value="'+esc(c.phone)+'" placeholder="موبایل"><input id="pdfoffice'+i+'" value="'+esc(c.officePhone)+'" placeholder="تلفن دفتر"><input id="pdfposition'+i+'" value="'+esc(c.position)+'" placeholder="سمت"><input id="pdfaddress'+i+'" value="'+esc(c.address)+'" placeholder="نشانی"></div>').join('');$('pdfModal').classList.add('show')}
 function closePdfPreview(){$('pdfModal').classList.remove('show')}
 function commitPdfContacts(){let added=0;pdfCandidates.forEach((c,i)=>{if(!$('pdfsel'+i).checked||contacts.length>=10000)return;let name=$('pdfname'+i).value.trim(),phone=$('pdfmobile'+i).value.trim(),officePhone=$('pdfoffice'+i).value.trim();if(!name||!(phone||officePhone))return;contacts.push({...c,id:'pdf'+Date.now()+i,name,phone,officePhone,position:$('pdfposition'+i).value.trim(),address:$('pdfaddress'+i).value.trim()});added++});persist();closePdfPreview();toast(added+' مخاطب اضافه شد')}
-\nfillGroups();render();
+
+fillGroups();render();
 </script></body></html>
