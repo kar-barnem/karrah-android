@@ -38,6 +38,33 @@ textarea{min-height:75px;resize:vertical;line-height:1.8}.formgrid{display:grid;
 .panelhead h3{display:flex;align-items:center;gap:6px}
 
 @media(min-width:600px){.app{padding-top:12px}.hero{padding:25px}.stats{gap:12px}.panel{padding:19px}}
+
+/* Karrah visual identity 1.0.4 */
+:root{--green:#087f70;--green2:#11a58e;--bg:#f4f7ff;--card:#ffffff;--line:#e4e9f5}
+body{background:radial-gradient(ellipse at 4% 5%,#ffe8b855 0,transparent 32%),radial-gradient(ellipse at 96% 24%,#c9e8ff80 0,transparent 34%),radial-gradient(ellipse at 15% 86%,#d9f9e788 0,transparent 34%),linear-gradient(145deg,#f9f7ff,#fffaf1 48%,#f0fbff);background-attachment:fixed}
+.app{position:relative}
+header{background:#ffffffa8;border:1px solid #ffffff;border-radius:20px;margin-top:10px;padding:12px 14px;box-shadow:0 8px 25px #48608012;backdrop-filter:blur(14px)}
+.logo{width:54px;height:54px;padding:3px;border-radius:19px;background:linear-gradient(145deg,#fff1ad,#d9f3ff 48%,#f1ddff);box-shadow:0 8px 20px #5875a52b;overflow:hidden}
+.logo svg{width:100%;height:100%;display:block}
+.hero{background:linear-gradient(120deg,#075f75 0%,#167fbd 42%,#7559c8 100%);border:1px solid #ffffff75;box-shadow:0 14px 28px #466eaa2b}
+.welcome-art{background:linear-gradient(120deg,#fff1c9,#ffe4ed 48%,#e0f2ff);border:1px solid #fff;box-shadow:0 12px 28px #7d78a31a}
+.panel{background:#ffffffdc;border:1px solid #ffffff;box-shadow:0 10px 28px #53698a12;backdrop-filter:blur(10px)}
+.stat{border:1px solid #ffffff;box-shadow:0 8px 20px #49638c14}
+.quick-color{border:1px solid #ffffff;box-shadow:0 8px 20px #49638c12}
+.logogrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.logogrid button,.stickers button{min-width:0;background:linear-gradient(145deg,#fff,#f2f7ff);border:1px solid #e8edf8;border-radius:17px;padding:10px 4px;box-shadow:0 5px 13px #405b8010;transition:transform .15s,border-color .15s}
+.logogrid button:active,.stickers button:active{transform:scale(.96)}
+.logogrid button.selected,.stickers button.selected{border:2px solid var(--green);background:linear-gradient(145deg,#eafff6,#edf3ff);box-shadow:0 0 0 3px #13a88c18,0 8px 18px #49638c12}
+.logo-art{display:grid!important;place-items:center;width:52px;height:52px;margin:0 auto 7px!important;border-radius:17px;background:linear-gradient(145deg,#fff0b8,#e3f2ff 52%,#f3e5ff);box-shadow:inset 0 2px 4px #ffffff,0 5px 11px #4e6d951e;overflow:hidden}
+.logo-art svg{width:100%;height:100%;display:block}
+.stickers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stickers .logo-art{width:47px;height:47px}
+.themechoice{background:linear-gradient(145deg,#fff,#f5f8ff);box-shadow:0 4px 12px #405b800c}
+.themechoice.selected{border:2px solid var(--green);background:#effaf7}
+.bottom{background:#ffffffdf;backdrop-filter:blur(18px);box-shadow:0 -8px 25px #425a7910}
+.nav strong{font-size:22px}
+@media(max-width:390px){.logogrid{grid-template-columns:repeat(3,minmax(0,1fr))}.stickers{grid-template-columns:repeat(3,minmax(0,1fr))}.logo-art{width:48px;height:48px}}
+
 </style>
 </head>
 <body>
@@ -79,16 +106,16 @@ textarea{min-height:75px;resize:vertical;line-height:1.8}.formgrid{display:grid;
  </div>
  <div class="muted" style="margin:14px 0 8px">لوگوی اختصاصی برنامه</div>
  <div class="logogrid" id="logoGrid">
-  <button data-logo="🤖"><span>🤖</span>ربات کارراه</button><button data-logo="🎯"><span>🎯</span>هدف و تمرکز</button><button data-logo="🧭"><span>🧭</span>مسیر موفقیت</button><button data-logo="🚀"><span>🚀</span>پیشرفت</button><button data-logo="🌱"><span>🌱</span>رشد</button><button data-logo="⭐"><span>⭐</span>درخشش</button>
+  <button data-logo="robot"><span class="logo-art"></span>ربات کارراه</button><button data-logo="target"><span class="logo-art"></span>هدف و تمرکز</button><button data-logo="compass"><span class="logo-art"></span>مسیر موفقیت</button><button data-logo="rocket"><span class="logo-art"></span>پیشرفت سریع</button><button data-logo="growth"><span class="logo-art"></span>رشد و صعود</button><button data-logo="trophy"><span class="logo-art"></span>قهرمانی</button><button data-logo="mountain"><span class="logo-art"></span>فتح قله</button><button data-logo="idea"><span class="logo-art"></span>ایده‌پردازی</button><button data-logo="check"><span class="logo-art"></span>انجام شد</button><button data-logo="checklist"><span class="logo-art"></span>برنامه‌ریزی</button><button data-logo="star"><span class="logo-art"></span>درخشش</button><button data-logo="runner"><span class="logo-art"></span>حرکت رو به جلو</button><button data-logo="path"><span class="logo-art"></span>راه روشن</button><button data-logo="medal"><span class="logo-art"></span>دستاورد</button><button data-logo="team"><span class="logo-art"></span>همراهی</button><button data-logo="spark"><span class="logo-art"></span>خلاقیت</button>
  </div>
  <p class="muted setting-hint">با انتخاب هر نشان، لوگوی بالای برنامه فوراً تغییر می‌کند و انتخابت روی همین گوشی ذخیره می‌شود.</p>
  <div class="muted" style="margin:14px 0 8px">اندازه نوشته‌ها</div><div class="row"><button class="btn soft" id="fontDown">الف−</button><button class="btn soft" id="fontReset">عادی</button><button class="btn soft" id="fontUp">الف+</button></div>
  </div>
  <div class="panel"><div class="panelhead"><h3>✨ استیکرهای مفهومی کارراه</h3><span class="muted">انتخاب نشان همراه</span></div><div class="stickers" id="stickerGrid">
-  <button data-sticker="🤖"><span>🤖</span>یار هوشمند</button><button data-sticker="🎯"><span>🎯</span>هدف‌گذاری</button><button data-sticker="🌱"><span>🌱</span>رشد روزانه</button><button data-sticker="⭐"><span>⭐</span>درخشش</button><button data-sticker="🐝"><span>🐝</span>پرتلاش</button><button data-sticker="🏆"><span>🏆</span>موفقیت</button><button data-sticker="💡"><span>💡</span>ایده تازه</button><button data-sticker="🧭"><span>🧭</span>مسیر درست</button><button data-sticker="💚"><span>💚</span>تعهد</button><button data-sticker="🚀"><span>🚀</span>پیشرفت</button><button data-sticker="🦋"><span>🦋</span>تغییر مثبت</button><button data-sticker="🧩"><span>🧩</span>حل مسئله</button><button data-sticker="📚"><span>📚</span>یادگیری</button><button data-sticker="🤝"><span>🤝</span>همکاری</button><button data-sticker="☀️"><span>☀️</span>انرژی</button><button data-sticker="💎"><span>💎</span>ارزش‌آفرینی</button>
+  <button data-sticker="robot"><span class="logo-art"></span>یار هوشمند</button><button data-sticker="target"><span class="logo-art"></span>هدف‌گذاری</button><button data-sticker="growth"><span class="logo-art"></span>رشد روزانه</button><button data-sticker="star"><span class="logo-art"></span>درخشش</button><button data-sticker="runner"><span class="logo-art"></span>پرتلاش</button><button data-sticker="trophy"><span class="logo-art"></span>موفقیت</button><button data-sticker="idea"><span class="logo-art"></span>ایده تازه</button><button data-sticker="compass"><span class="logo-art"></span>مسیر درست</button><button data-sticker="medal"><span class="logo-art"></span>تعهد و ارزش</button><button data-sticker="rocket"><span class="logo-art"></span>پیشرفت</button><button data-sticker="spark"><span class="logo-art"></span>تغییر مثبت</button><button data-sticker="check"><span class="logo-art"></span>انجام کار</button><button data-sticker="checklist"><span class="logo-art"></span>یادگیری</button><button data-sticker="team"><span class="logo-art"></span>همکاری</button><button data-sticker="idea"><span class="logo-art"></span>انرژی و ایده</button><button data-sticker="path"><span class="logo-art"></span>راه روشن</button>
  </div><p class="muted">استیکر انتخابی در کنار تصویر دوست کوچولوی کارراه نمایش داده می‌شود. انتخاب لوگو و استیکر مستقل از یکدیگر است.</p></div>
  <div class="panel"><h3>🔐 حریم خصوصی و داده‌ها</h3><p class="muted">اطلاعات کارها در حافظه محلی همین دستگاه ذخیره می‌شود. برای انتقال یا نگهداری نسخه پشتیبان از بخش گزارش استفاده کن.</p><button class="btn danger full" id="clearAll">حذف همه کارها از این دستگاه</button></div>
- <div class="panel"><h3>ℹ️ درباره کارراه</h3><p class="muted">نسخه ۱.۰.۳ · دستیار برنامه‌ریزی و پیگیری کارها</p></div>
+ <div class="panel"><h3>ℹ️ درباره کارراه</h3><p class="muted">نسخه ۱.۰.۴ · دستیار برنامه‌ریزی و پیگیری کارها</p></div>
 </section>
 </main>
 </div>
@@ -128,10 +155,14 @@ $('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(tasks,null,2)],{ty
 $('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;tasks=x;save();toast('اطلاعات بازیابی شد.')}catch(_){toast('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)};
 $('shareBtn').onclick=async()=>{let data={title:'کارراه',text:'کارراه؛ دستیار هوشمند برنامه‌ریزی و پیگیری کارها.'};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{navigator.clipboard?.writeText(data.text);toast('متن معرفی کپی شد.')}};
 
+// Colorful illustrated logo badges inspired by the Karrah concept sheet.
+const logoSymbols={robot:'🤖',target:'🎯',compass:'🧭',rocket:'🚀',growth:'📈',trophy:'🏆',mountain:'🏔️',idea:'💡',check:'✅',checklist:'📋',star:'⭐',runner:'🏃',path:'🛣️',medal:'🥇',team:'🤝',spark:'✨'};
+const logoColors={robot:['#13b99a','#277ee8'],target:['#ff795c','#ffbd36'],compass:['#3b83e9','#27c5b0'],rocket:['#8c63df','#f06a91'],growth:['#15b88e','#8fd64b'],trophy:['#ffb52e','#f27a42'],mountain:['#277bd4','#26b99a'],idea:['#ffc83d','#ff8a45'],check:['#16b98d','#3a87e8'],checklist:['#3284d7','#7a65d7'],star:['#ffb52e','#f06b8c'],runner:['#14b99b','#2d8be2'],path:['#25b99b','#317bd9'],medal:['#f5a72c','#e66b54'],team:['#3986df','#8b62d5'],spark:['#e66ba7','#8d65dc']};
+function logoSvg(id){const e=logoSymbols[id]||logoSymbols.robot,c=logoColors[id]||logoColors.robot;return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient><linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="50" cy="50" r="47" fill="url(#g)"/><circle cx="50" cy="50" r="41" fill="#ffffff" opacity=".14"/><path d="M17 33Q50 2 83 33" fill="none" stroke="url(#shine)" stroke-width="8" stroke-linecap="round"/><text x="50" y="67" text-anchor="middle" font-size="48" font-family="sans-serif">'+e+'</text><circle cx="78" cy="22" r="5" fill="#fff" opacity=".85"/><circle cx="22" cy="76" r="3" fill="#fff" opacity=".8"/></svg>'}
 // Personalization settings: stored locally and applied immediately.
 const prefs=(()=>{try{return JSON.parse(localStorage.getItem('karrah_prefs')||'{}')}catch(e){return {}}})();
-const palettes={green:['#087f70','#11a58e','#f5f8ff'],sunny:['#d97812','#ffad24','#fff9ed'],ocean:['#236bd0','#27a9d2','#f0f7ff'],berry:['#8053c8','#df5b9c','#fff5fb']};
-function applyPrefs(){let p=prefs.theme||'green',c=palettes[p]||palettes.green;document.documentElement.style.setProperty('--green',c[0]);document.documentElement.style.setProperty('--green2',c[1]);document.documentElement.style.setProperty('--bg',c[2]);document.body.style.background=c[2];document.querySelectorAll('.themechoice').forEach(b=>b.classList.toggle('selected',b.dataset.theme===p));document.querySelectorAll('[data-sticker]').forEach(b=>b.classList.toggle('selected',b.dataset.sticker===(prefs.sticker||'🤖')));document.querySelector('.logo').textContent=prefs.logo||'🤖';$('mascotSticker').textContent=prefs.sticker||'🤖';let n=(prefs.name||'').trim();$('greeting').textContent=(n?'سلام '+n+'! ':'سلام! ')+'آماده‌ای؟';$('appTitle').value=prefs.title||'کارراه';document.querySelector('header h1').textContent=prefs.title||'کارراه';document.querySelectorAll('[data-logo]').forEach(b=>b.classList.toggle('selected',b.dataset.logo===(prefs.logo||'🤖')));document.body.style.fontSize=(prefs.font||14)+'px';}
+const palettes={green:['#087f70','#11a58e','#f1fff8'],sunny:['#d97812','#ffad24','#fff8e9'],ocean:['#236bd0','#27a9d2','#eef7ff'],berry:['#8053c8','#df5b9c','#fff2fa']};
+function applyPrefs(){let p=prefs.theme||'green',c=palettes[p]||palettes.green;document.documentElement.style.setProperty('--green',c[0]);document.documentElement.style.setProperty('--green2',c[1]);document.documentElement.style.setProperty('--bg',c[2]);document.body.style.background=c[2];document.querySelectorAll('.themechoice').forEach(b=>b.classList.toggle('selected',b.dataset.theme===p));document.querySelectorAll('[data-sticker]').forEach(b=>b.classList.toggle('selected',b.dataset.sticker===(prefs.sticker||'robot')));document.querySelector('.logo').innerHTML=logoSvg(prefs.logo||'robot');$('mascotSticker').innerHTML=logoSvg(prefs.sticker||'robot');let n=(prefs.name||'').trim();$('greeting').textContent=(n?'سلام '+n+'! ':'سلام! ')+'آماده‌ای؟';$('appTitle').value=prefs.title||'کارراه';document.querySelector('header h1').textContent=prefs.title||'کارراه';document.querySelectorAll('[data-logo]').forEach(b=>{b.classList.toggle('selected',b.dataset.logo===(prefs.logo||'robot'));b.querySelector('.logo-art').innerHTML=logoSvg(b.dataset.logo)});document.querySelectorAll('[data-sticker]').forEach(b=>{b.querySelector('.logo-art').innerHTML=logoSvg(b.dataset.sticker)});document.body.style.fontSize=(prefs.font||14)+'px';}
 $('settingsBtn').onclick=()=>showPage('settings');
 $('userName').value=prefs.name||'';$('userName').onchange=()=>{prefs.name=$('userName').value.trim();localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs()};
  $('appTitle').onchange=()=>{prefs.title=$('appTitle').value.trim()||'کارراه';localStorage.setItem('karrah_prefs',JSON.stringify(prefs));applyPrefs();toast('نام برنامه تغییر کرد.')};
