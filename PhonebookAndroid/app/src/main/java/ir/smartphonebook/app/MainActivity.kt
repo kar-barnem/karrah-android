@@ -82,16 +82,18 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Android API")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode != RESULT_OK || data?.data == null) return
+        if (resultCode != RESULT_OK || data == null) return
         when (requestCode) {
             speechRequest -> {
                 val words = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull().orEmpty()
                 val escaped = org.json.JSONObject.quote(words)
                 web.evaluateJavascript("window.voiceResult($escaped)", null)
             }
-            exportRequest -> contentResolver.openOutputStream(data.data!!)?.use { it.write(exportJson.toByteArray(Charsets.UTF_8)) }
-            importRequest -> {
-                val json = contentResolver.openInputStream(data.data!!)?.bufferedReader()?.use { it.readText() }.orEmpty()
+            exportRequest -> data.data?.let { uri ->
+                contentResolver.openOutputStream(uri)?.use { it.write(exportJson.toByteArray(Charsets.UTF_8)) }
+            }
+            importRequest -> data.data?.let { uri ->
+                val json = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }.orEmpty()
                 val escaped = org.json.JSONObject.quote(json)
                 web.evaluateJavascript("window.importBackup($escaped)", null)
             }
