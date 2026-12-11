@@ -79,7 +79,7 @@ class MainActivity : Activity() {
         @JavascriptInterface fun importData() { runOnUiThread {
             val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
-                type = "*/*"
+                type = "application/json"
             }
             startActivityForResult(i, importRequest)
         } }
@@ -143,7 +143,7 @@ class MainActivity : Activity() {
             importRequest -> data.data?.let { uri ->
                 val json = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }.orEmpty()
                 val escaped = org.json.JSONObject.quote(json)
-                web.evaluateJavascript("window.importBackup($escaped)", null)
+                web.evaluateJavascript("window.receiveBackupData($escaped)", null)
             }
             excelRequest -> data.data?.let { uri ->
                 try {
