@@ -4,6 +4,13 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.Base64
+import java.io.ByteArrayOutputStream
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.tom_roush.pdfbox.pdmodel.PDDocument
+import com.tom_roush.pdfbox.text.PDFTextStripper
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.speech.RecognizerIntent
@@ -20,9 +27,12 @@ class MainActivity : Activity() {
     private val speechRequest = 501
     private val importRequest = 502
     private val exportRequest = 503
+    private val pdfRequest = 504
+    private val photoRequest = 505
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        PDFBoxResourceLoader.init(applicationContext)
         web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
@@ -55,6 +65,20 @@ class MainActivity : Activity() {
                 type = "*/*"
             }
             startActivityForResult(i, importRequest)
+        } }
+        @JavascriptInterface fun importPdf() { runOnUiThread {
+            val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "application/pdf"
+            }
+            startActivityForResult(i, pdfRequest)
+        } }
+        @JavascriptInterface fun choosePhoto() { runOnUiThread {
+            val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "image/*"
+            }
+            startActivityForResult(i, photoRequest)
         } }
     }
 
@@ -102,6 +126,28 @@ class MainActivity : Activity() {
                 val json = contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }.orEmpty()
                 val escaped = org.json.JSONObject.quote(json)
                 web.evaluateJavascript("window.importBackup($escaped)", null)
+            }
+            pdfRequest -> data.data?.let { uri ->
+                try {
+                    val extracted = contentResolver.openInputStream(uri)?.use { stream ->
+                        PDDocument.load(stream).use { doc -> PDFTextStripper().getText(doc) }
+                    }.orEmpty()
+                    val escaped = org.json.JSONObject.quote(extracted)
+                    web.evaluateJavascript("window.receivePdfText($escaped)", null)
+                } catch (_: Exception) { web.evaluateJavascript("window.receivePdfText('')", null) }
+            }
+            photoRequest -> data.data?.let { uri ->
+                try {
+                    val bitmap = contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }
+                    if (bitmap != null) {
+                        val scale = minOf(1f, 420f / maxOf(bitmap.width, bitmap.height))
+                        val scaled = Bitmap.createScaledBitmap(bitmap, (bitmap.width * scale).toInt().coerceAtLeast(1), (bitmap.height * scale).toInt().coerceAtLeast(1), true)
+                        val out = ByteArrayOutputStream()
+                        scaled.compress(Bitmap.CompressFormat.JPEG, 78, out)
+                        val encoded = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
+                        web.evaluateJavascript("window.receiveContactPhoto('data:image/jpeg;base64,$encoded')", null)
+                    }
+                } catch (_: Exception) { web.evaluateJavascript("window.receiveContactPhoto('')", null) }
             }
         }
     }
