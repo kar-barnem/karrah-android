@@ -3,10 +3,15 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#2448C8" android:pathData="M0,0h108v108h-108z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M28,19h52a7,7 0,0 1,7 7v57a7,7 0,0 1,-7 7h-52a7,7 0,0 1,-7 -7v-57a7,7 0,0 1,7 -7z"/>
-    <path android:fillColor="#8EDCF5" android:pathData="M21,31h12v10h-12zM21,49h12v10h-12zM21,67h12v10h-12z"/>
-    <path android:fillColor="#3158E8" android:pathData="M42,32h33v5h-33zM42,50h33v5h-33zM42,68h25v5h-25z"/>
-    <path android:fillColor="#FFB84D" android:pathData="M73,73c-5,-2 -9,-6 -11,-11l6,-6c1,-1 2,-1 3,0l5,5c1,1 1,2 0,3l-3,3c2,3 5,6 8,8l3,-3c1,-1 2,-1 3,0l5,5c1,1 1,2 0,3l-6,6c-5,-2 -10,-6 -13,-13z"/>
-    <path android:fillColor="#23C5E8" android:pathData="M80,13l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2z"/>
+    <path android:fillColor="#0878D1" android:pathData="M0,0h108v108h-108z"/>
+    <path android:fillColor="#00BFA5" android:pathData="M0,74L108,24v84H0z"/>
+    <path android:fillColor="#FFD54F" android:pathData="M8,8h92a7,7 0,0 1,7 7v78a7,7 0,0 1,-7 7h-92a7,7 0,0 1,-7 -7v-78a7,7 0,0 1,7 -7z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M15,15h78v78h-78z"/>
+    <path android:fillColor="#1565C0" android:pathData="M59,22h27a5,5 0,0 1,5 5v53a5,5 0,0 1,-5 5h-27z"/>
+    <path android:fillColor="#42A5F5" android:pathData="M65,29h17v4h-17zM65,40h17v4h-17zM65,51h17v4h-17zM65,62h17v4h-17z"/>
+    <path android:fillColor="#263238" android:pathData="M26,27c-4,2 -7,7 -7,12 0,19 24,43 43,43 5,0 10,-3 12,-7l-12,-12c-2,-2 -5,-2 -7,0l-5,5c-8,-4 -14,-10 -18,-18l5,-5c2,-2 2,-5 0,-7z"/>
+    <path android:fillColor="#00BFA5" android:pathData="M31,23c-7,1 -12,7 -12,15 0,2 1,4 2,6l10,-10z"/>
+    <path android:fillColor="#00BFA5" android:pathData="M74,69l10,10c2,-2 4,-6 4,-9 0,-2 0,-4 -1,-6z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M36,70a5,5 0,1 0,10 0a5,5 0,1 0,-10 0M49,70a5,5 0,1 0,10 0a5,5 0,1 0,-10 0"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M41,80h13v4h-13z"/>
 </vector>
