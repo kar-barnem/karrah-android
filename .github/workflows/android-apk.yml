@@ -34,7 +34,7 @@ jobs:
 
       - name: Extract Android project into normal source files
         run: |
-          unzip -oq KarrahAndroid.zip -d .
+          unzip -oq KarrahAndroid.zip -d . -x 'KarrahAndroid/app/src/main/assets/index.html'
           test -f KarrahAndroid/settings.gradle
           cat > KarrahAndroid/gradle.properties <<'EOF'
           org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
@@ -58,8 +58,8 @@ jobs:
                   applicationId 'ir.karrah.app'
                   minSdk 23
                   targetSdk 35
-                  versionCode 2
-                  versionName '1.0.1'
+                  versionCode 3
+                  versionName '1.0.2'
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
