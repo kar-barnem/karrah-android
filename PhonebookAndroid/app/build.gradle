@@ -20,5 +20,6 @@ android {
 }
 
 dependencies {
+    implementation 'androidx.core:core-ktx:1.15.0'
     implementation 'com.github.SUPERCILEX.poi-android:poi:3.17'
 }
